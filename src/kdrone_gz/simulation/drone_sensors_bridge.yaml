@@ -1,0 +1,56 @@
+---
+# Bridge GZ Sim sensor topics for the iris_kdrone model into ROS 2.
+# Topic names are chosen to match the Husky demos so that
+# `husky_slam3d_assemble.launch.py` can be reused with robot_ns:=drone_1.
+
+- ros_topic_name: "/drone_1/sensors/lidar3d_0/points"
+  gz_topic_name: "/drone_1/sensors/lidar_0/scan/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "gz.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/drone_1/sensors/camera_0/color/image"
+  gz_topic_name: "/drone_1/sensors/camera_front/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/drone_1/sensors/camera_0/color/camera_info"
+  gz_topic_name: "/drone_1/sensors/camera_front/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/drone_1/sensors/camera_0/depth/image"
+  gz_topic_name: "/drone_1/sensors/camera_front/depth_image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+# Downward RGBD camera (camera_1) – currently not used by Husky demo launch,
+# but exposed so you can visualize / use it in your own nodes.
+- ros_topic_name: "/drone_1/sensors/camera_1/color/image"
+  gz_topic_name: "/drone_1/sensors/camera_down/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/drone_1/sensors/camera_1/color/camera_info"
+  gz_topic_name: "/drone_1/sensors/camera_down/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/drone_1/sensors/camera_1/depth/image"
+  gz_topic_name: "/drone_1/sensors/camera_down/depth_image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/drone_1/imu"
+  gz_topic_name: "/drone_1/sensors/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+
+

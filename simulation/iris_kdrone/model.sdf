@@ -1,0 +1,190 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="iris_kdrone">
+
+    <!-- Bring in the base quadrotor model.
+         NOTE: On this system the available Iris base models live under
+         /usr/share/gazebo-11/models/, for example `iris_with_ardupilot`.
+         The plain `model://iris` URI does not exist, which caused:
+           Error Code 13 ... Msg: Unable to find uri[model://iris]
+         We reference `iris_with_ardupilot` here so Gazebo can actually
+         resolve and spawn the base vehicle. Adjust if you want a different
+         base model. -->
+    <include>
+      <uri>model://iris_with_ardupilot</uri>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Downward-facing camera link (kept for completeness but not used by RTAB-Map) -->
+    <link name="camera_down_link">
+      <!-- Slightly below the body, looking straight down -->
+      <pose>0 0 -0.05 0 1.5708 0</pose>
+
+      <inertial>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <sensor name="camera_down" type="rgbd_camera">
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <visualize>true</visualize>
+        <camera>
+          <horizontal_fov>1.0</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>80</far>
+          </clip>
+          <!-- GZ frame ids, similar to Husky's sensors -->
+          <ignition_frame_id>camera_down_link</ignition_frame_id>
+          <optical_frame_id>camera_down_optical_frame</optical_frame_id>
+        </camera>
+        <!-- Depth camera block is optional but recommended for rgbd_camera -->
+        <depth_camera>
+          <clip>
+            <near>0.1</near>
+            <far>80</far>
+          </clip>
+        </depth_camera>
+        <!-- GZ topic root; GZ Sim will create /image, /depth_image, /camera_info, etc. -->
+        <topic>/drone_1/sensors/camera_down</topic>
+      </sensor>
+    </link>
+
+    <!-- Forward-facing camera link -->
+    <link name="camera_front_link">
+      <!-- In front of the body, looking forward along +X -->
+      <pose>0.2 0 0.0 0 0 0</pose>
+
+      <inertial>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <sensor name="camera_front" type="rgbd_camera">
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <visualize>true</visualize>
+        <camera>
+          <horizontal_fov>1.0</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>80</far>
+          </clip>
+          <!-- GZ frame ids, similar to Husky's sensors -->
+          <ignition_frame_id>camera_front_link</ignition_frame_id>
+          <optical_frame_id>camera_front_optical_frame</optical_frame_id>
+        </camera>
+        <depth_camera>
+          <clip>
+            <near>0.1</near>
+            <far>80</far>
+          </clip>
+        </depth_camera>
+        <!-- GZ topic root; GZ Sim will create /image, /depth_image, /camera_info, etc. -->
+        <topic>/drone_1/sensors/camera_front</topic>
+      </sensor>
+    </link>
+
+    <!-- LiDAR link -->
+    <link name="lidar_link">
+      <!-- Slightly in front of the body -->
+      <pose>0.15 0 0.0 0 0 0</pose>
+
+      <inertial>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- GZ Sim GPU lidar (3D) replacing Gazebo Classic ray + gazebo_ros_lidar -->
+      <sensor name="lidar_0" type="gpu_lidar">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <visualize>true</visualize>
+
+        <!-- Frame and topic are GZ-style, like Husky's 3D lidar -->
+        <ignition_frame_id>lidar_link</ignition_frame_id>
+        <!-- GZ topic, NOT a ROS topic; we will bridge this to /drone_1/points -->
+        <topic>/drone_1/sensors/lidar_0/scan</topic>
+
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>16</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.3</min_angle>
+              <max_angle>0.3</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>50.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+      </sensor>
+    </link>
+
+    <!-- IMU link -->
+    <link name="imu_link">
+      <!-- At the body center -->
+      <pose>0 0 0 0 0 0</pose>
+
+      <inertial>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <imu>
+          <angular_velocity>
+            <x>0</x><y>0</y><z>0</z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>0</x><y>0</y><z>0</z>
+          </linear_acceleration>
+        </imu>
+        <!-- GZ IMU sensor: topic will be bridged to /drone_1/imu -->
+        <topic>/drone_1/sensors/imu</topic>
+        <ignition_frame_id>imu_link</ignition_frame_id>
+      </sensor>
+    </link>
+
+    <!-- Ground-truth odometry for GZ Sim:
+         We drop the Gazebo Classic libgazebo_ros_p3d plugin. Odometry for ROS
+         can be obtained via ros_gz_bridge from GZ topics if needed. -->
+
+  </model>
+</sdf>
+
+

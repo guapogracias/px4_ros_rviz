@@ -1,0 +1,39 @@
+running egg_info
+creating ../../build/kdrone_gz/kdrone_gz.egg-info
+writing ../../build/kdrone_gz/kdrone_gz.egg-info/PKG-INFO
+writing dependency_links to ../../build/kdrone_gz/kdrone_gz.egg-info/dependency_links.txt
+writing entry points to ../../build/kdrone_gz/kdrone_gz.egg-info/entry_points.txt
+writing requirements to ../../build/kdrone_gz/kdrone_gz.egg-info/requires.txt
+writing top-level names to ../../build/kdrone_gz/kdrone_gz.egg-info/top_level.txt
+writing manifest file '../../build/kdrone_gz/kdrone_gz.egg-info/SOURCES.txt'
+reading manifest file '../../build/kdrone_gz/kdrone_gz.egg-info/SOURCES.txt'
+writing manifest file '../../build/kdrone_gz/kdrone_gz.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/oscar/px4_ros2_rviz/build/kdrone_gz/build
+creating /home/oscar/px4_ros2_rviz/build/kdrone_gz/build/lib
+creating /home/oscar/px4_ros2_rviz/build/kdrone_gz/build/lib/kdrone_gz
+copying kdrone_gz/__init__.py -> /home/oscar/px4_ros2_rviz/build/kdrone_gz/build/lib/kdrone_gz
+running install
+running install_lib
+creating /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz
+copying /home/oscar/px4_ros2_rviz/build/kdrone_gz/build/lib/kdrone_gz/__init__.py -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz
+byte-compiling /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/ament_index
+creating /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/ament_index/resource_index
+creating /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/ament_index/resource_index/packages
+copying resource/kdrone_gz -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/ament_index/resource_index/packages
+copying package.xml -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz
+creating /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/launch
+copying launch/simulation.launch.py -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/launch
+creating /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/simulation
+copying simulation/warehouse.sdf -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/simulation
+copying simulation/gui.config -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/simulation
+copying simulation/orchard.world -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/simulation
+creating /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/simulation/iris_kdrone
+copying simulation/iris_kdrone/model.sdf -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/simulation/iris_kdrone
+running install_egg_info
+Copying ../../build/kdrone_gz/kdrone_gz.egg-info to /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz-0.1.0-py3.10.egg-info
+running install_scripts
+writing list of installed files to '/home/oscar/px4_ros2_rviz/build/kdrone_gz/install.log'

@@ -1,0 +1,3 @@
+[console_scripts]
+drone_simple_motion = kdrone_gz.drone_simple_motion:main
+

@@ -1,0 +1,23 @@
+[0.406s] Invoking command in '/home/oscar/px4_ros2_rviz/src/kdrone_gz': PYTHONPATH=/home/oscar/px4_ros2_rviz/build/kdrone_gz/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/kdrone_gz build --build-base /home/oscar/px4_ros2_rviz/build/kdrone_gz/build install --record /home/oscar/px4_ros2_rviz/build/kdrone_gz/install.log --install-scripts $base/lib/kdrone_gz --single-version-externally-managed install_data
+[0.549s] /usr/lib/python3/dist-packages/setuptools/dist.py:723: UserWarning: Usage of dash-separated 'script-dir' will not be supported in future versions. Please use the underscore name 'script_dir' instead
+[0.549s]   warnings.warn(
+[0.553s] running egg_info
+[0.553s] writing ../../build/kdrone_gz/kdrone_gz.egg-info/PKG-INFO
+[0.554s] writing dependency_links to ../../build/kdrone_gz/kdrone_gz.egg-info/dependency_links.txt
+[0.554s] writing entry points to ../../build/kdrone_gz/kdrone_gz.egg-info/entry_points.txt
+[0.554s] writing requirements to ../../build/kdrone_gz/kdrone_gz.egg-info/requires.txt
+[0.554s] writing top-level names to ../../build/kdrone_gz/kdrone_gz.egg-info/top_level.txt
+[0.555s] reading manifest file '../../build/kdrone_gz/kdrone_gz.egg-info/SOURCES.txt'
+[0.555s] writing manifest file '../../build/kdrone_gz/kdrone_gz.egg-info/SOURCES.txt'
+[0.555s] running build
+[0.555s] running build_py
+[0.555s] running install
+[0.556s] running install_lib
+[0.556s] running install_data
+[0.556s] copying launch/simulation.launch.py -> /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/launch
+[0.556s] running install_egg_info
+[0.557s] removing '/home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz-0.1.0-py3.10.egg-info' (and everything under it)
+[0.558s] Copying ../../build/kdrone_gz/kdrone_gz.egg-info to /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz-0.1.0-py3.10.egg-info
+[0.558s] running install_scripts
+[0.569s] writing list of installed files to '/home/oscar/px4_ros2_rviz/build/kdrone_gz/install.log'
+[0.582s] Invoked command in '/home/oscar/px4_ros2_rviz/src/kdrone_gz' returned '0': PYTHONPATH=/home/oscar/px4_ros2_rviz/build/kdrone_gz/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/kdrone_gz build --build-base /home/oscar/px4_ros2_rviz/build/kdrone_gz/build install --record /home/oscar/px4_ros2_rviz/build/kdrone_gz/install.log --install-scripts $base/lib/kdrone_gz --single-version-externally-managed install_data
