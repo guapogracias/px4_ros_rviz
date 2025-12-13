@@ -141,13 +141,15 @@
         <lidar>
           <scan>
             <horizontal>
-              <samples>360</samples>
+              <!-- Increase horizontal samples for denser azimuth resolution. -->
+              <samples>720</samples>
               <resolution>1</resolution>
               <min_angle>-3.14159</min_angle>
               <max_angle>3.14159</max_angle>
             </horizontal>
             <vertical>
-              <samples>16</samples>
+              <!-- Increase vertical samples for more layers in elevation. -->
+              <samples>32</samples>
               <resolution>1</resolution>
               <min_angle>-0.3</min_angle>
               <max_angle>0.3</max_angle>
@@ -190,6 +192,28 @@
         <ignition_frame_id>imu_link</ignition_frame_id>
       </sensor>
     </link>
+
+    <!-- Simple velocity-control plugin so the drone can be moved with a
+         Twist command on /model/iris_kdrone/cmd_vel (GZ topic). We will
+         bridge this to /drone_1/cmd_vel in ROS 2.
+
+         Note: On Ignition Gazebo 6, the library name is
+         libignition-gazebo6-velocity-control-system.so and the plugin
+         class is ignition::gazebo::systems::VelocityControl. -->
+    <plugin name="ignition::gazebo::systems::VelocityControl"
+            filename="libignition-gazebo6-velocity-control-system.so">
+      <!-- Allow control in X/Y/Z and yaw; other axes remain free. -->
+      <linear>
+        <x>true</x>
+        <y>true</y>
+        <z>true</z>
+      </linear>
+      <angular>
+        <x>false</x>
+        <y>false</y>
+        <z>true</z>
+      </angular>
+    </plugin>
 
   </model>
 </sdf>

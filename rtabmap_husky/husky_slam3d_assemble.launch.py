@@ -42,13 +42,16 @@ def generate_launch_description():
     }
 
     rtabmap_parameters={
-          # Use both RGBD camera (for visuals) and 3D lidar scan_cloud
-          'subscribe_rgbd':False,
+          # Use front RGB-D camera (for color/visuals) and 3D lidar scan_cloud.
+          # Mapping still relies on external odometry (icp_odom).
+          'subscribe_rgbd':True,
           'subscribe_depth':False,
           'subscribe_rgb':False,
           'subscribe_scan_cloud':True,
           'use_action_for_goal':True,
-          'odom_sensor_sync': True,
+          # Let RTAB-Map read odom from the /drone_1/icp_odom topic directly,
+          # instead of requiring odom to be synchronized inside rgbd_sync.
+          'odom_sensor_sync': False,
           'topic_queue_size': 30,
           'sync_queue_size': 30,
           'approx_sync': True,
@@ -61,6 +64,8 @@ def generate_launch_description():
           'Grid/MaxObstacleHeight':'5',       # accept tall shelves / drone altitude
           'Grid/RayTracing':'true',           # Fill empty space
           'Grid/3D':'true',                   # Use full 3D occupancy grid
+          # Extend RTAB-Map's grid range so we keep lidar returns farther out.
+          'Grid/RangeMax': '20',
           'RGBD/OptimizeMaxError':'0.3',      # keep Husky's stricter loop closure filter
           'Rtabmap/DetectionRate': '0'        # Rate is limited by the assembling time below (1 Hz)
     }
@@ -80,6 +85,8 @@ def generate_launch_description():
           'Icp/MaxCorrespondenceDistance': '5',
           'Icp/PointToPlaneGroundNormalsUp': '0.9',
           'Icp/RangeMin': '0.5',
+          # Allow ICP to match points farther away (consistent with Grid/RangeMax).
+          'Icp/RangeMax': '20',
           # Limit per-step translation so large jumps are rejected.
           'Icp/MaxTranslation': '1.5'
     }

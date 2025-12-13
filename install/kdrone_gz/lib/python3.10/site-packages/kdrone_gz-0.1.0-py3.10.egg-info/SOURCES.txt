@@ -9,6 +9,7 @@ setup.py
 ../../build/kdrone_gz/kdrone_gz.egg-info/top_level.txt
 ../../build/kdrone_gz/kdrone_gz.egg-info/zip-safe
 kdrone_gz/__init__.py
+kdrone_gz/camera_color_detector.py
 kdrone_gz/drone_simple_motion.py
 launch/simulation.launch.py
 resource/kdrone_gz

@@ -48,9 +48,10 @@ class DroneSimpleMotion(Node):
         # Give some time for connections to establish.
         time.sleep(1.0)
 
-        # 1) Take off: go up slowly.
-        self.get_logger().info("Takeoff: up")
-        self._publish_twist(vz=0.5, duration=3.0)
+        # 1) Take off: go up to roughly 3 m (open-loop).
+        # With vz=1.0 m/s for 3 s, the drone will climb to ~3 m in sim.
+        self.get_logger().info("Takeoff: up to ~3 m")
+        self._publish_twist(vz=1.0, duration=3.0)
 
         # 2) Move forward along +X.
         self.get_logger().info("Forward")

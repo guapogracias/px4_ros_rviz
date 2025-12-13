@@ -1,7 +1,9 @@
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz/__init__.py
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz/drone_simple_motion.py
+/home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz/camera_color_detector.py
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz/__pycache__/__init__.cpython-310.pyc
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz/__pycache__/drone_simple_motion.cpython-310.pyc
+/home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz/__pycache__/camera_color_detector.cpython-310.pyc
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/ament_index/resource_index/packages/kdrone_gz
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/package.xml
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/share/kdrone_gz/launch/simulation.launch.py
@@ -17,4 +19,5 @@
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz-0.1.0-py3.10.egg-info/PKG-INFO
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz-0.1.0-py3.10.egg-info/top_level.txt
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/python3.10/site-packages/kdrone_gz-0.1.0-py3.10.egg-info/entry_points.txt
+/home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/kdrone_gz/camera_color_detector
 /home/oscar/px4_ros2_rviz/install/kdrone_gz/lib/kdrone_gz/drone_simple_motion

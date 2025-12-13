@@ -53,4 +53,12 @@
   gz_type_name: "gz.msgs.IMU"
   direction: GZ_TO_ROS
 
+# Simple velocity control: bridge /drone_1/cmd_vel (ROS 2 Twist) to the GZ
+# velocity-control plugin topic for the iris_kdrone model.
+- ros_topic_name: "/drone_1/cmd_vel"
+  gz_topic_name: "/model/iris_kdrone/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+
 

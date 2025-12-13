@@ -33,6 +33,7 @@ setup(
     entry_points={
         'console_scripts': [
             'drone_simple_motion = kdrone_gz.drone_simple_motion:main',
+            'camera_color_detector = kdrone_gz.camera_color_detector:main',
         ],
     },
 )
