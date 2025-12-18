@@ -26,12 +26,14 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch.conditions import UnlessCondition
 
 
 def generate_launch_description():
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     robot_ns = LaunchConfiguration('robot_ns')
+    use_px4_odom = LaunchConfiguration('use_px4_odom')
 
     icp_odom_parameters={
           'odom_frame_id':'icp_odom',
@@ -110,6 +112,16 @@ def generate_launch_description():
             'robot_ns', default_value='a200_0000',
             description='Robot namespace.'),
 
+        DeclareLaunchArgument(
+            'use_px4_odom',
+            default_value='false',
+            choices=['true', 'false'],
+            description=(
+                'If true, assume external odometry (e.g., PX4) publishes '
+                '/<robot_ns>/icp_odom and do not launch icp_odometry here.'
+            ),
+        ),
+
         # Nodes to launch
         Node(
             package='rtabmap_sync', executable='rgbd_sync', output='screen',
@@ -123,7 +135,10 @@ def generate_launch_description():
             parameters=[icp_odom_parameters, shared_parameters],
             remappings=remappings + [('scan_cloud', 'sensors/lidar3d_0/points')],
             # Use 'info' so we actually see why odom updates may be rejected
-            arguments=["--ros-args", "--log-level", 'info']),
+            arguments=["--ros-args", "--log-level", 'info'],
+            # Skip this node when using PX4 (or any external) odometry on /<ns>/icp_odom.
+            condition=UnlessCondition(use_px4_odom),
+        ),
 
         # SLAM Mode: feed raw 3D lidar directly to RTAB-Map. This avoids the
         # point_cloud_assembler constantly resetting the cloud when odometry

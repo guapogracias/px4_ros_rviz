@@ -5,13 +5,13 @@
 # simulation/iris_kdrone/model.sdf.
 
 # NOTE: GZ topics are produced by the rgbd_camera and gpu_lidar sensors:
-#   - Lidar:  /drone_1/sensors/lidar_0/scan        (gz.msgs.PointCloudPacked)
+#   - Lidar:  /drone_1/sensors/lidar_0/scan/points (gz.msgs.PointCloudPacked)
 #   - Camera: /drone_1/sensors/camera_front/image  (gz.msgs.Image)
 #             /drone_1/sensors/camera_front/camera_info (gz.msgs.CameraInfo)
 #   - IMU:    /drone_1/sensors/imu                 (gz.msgs.IMU)
 
-- ros_topic_name: "/drone_1/points"
-  gz_topic_name: "/drone_1/sensors/lidar_0/scan"
+- ros_topic_name: "/drone_1/sensors/lidar3d_0/points"
+  gz_topic_name: "/drone_1/sensors/lidar_0/scan/points"
   ros_type_name: "sensor_msgs/msg/PointCloud2"
   gz_type_name: "gz.msgs.PointCloudPacked"
   direction: GZ_TO_ROS
@@ -33,5 +33,6 @@
   ros_type_name: "sensor_msgs/msg/Imu"
   gz_type_name: "gz.msgs.IMU"
   direction: GZ_TO_ROS
+
 
 
