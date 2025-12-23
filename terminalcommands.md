@@ -2,7 +2,7 @@ Terminal 1 – RTAB‑Map:
      cd ~/px4_ros2_rviz     
      source /opt/ros/humble/setup.bash     
      source install/setup.bash     
-     ros2 launch /home/oscar/px4_ros2_rviz/rtabmap_husky/husky_slam3d_assemble.launch.py use_sim_time:=true robot_ns:=drone_1
+     ros2 launch rtabmap_husky/husky_slam3d_assemble.launch.py use_sim_time:=true robot_ns:=drone_1
 
 Terminal 2 – Gazebo + drone:
      cd ~/px4_ros2_rviz     

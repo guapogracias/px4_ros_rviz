@@ -1,38 +1,46 @@
 ---
-# Bridge GZ Sim sensor topics for the iris_kdrone model into ROS 2.
-# This follows the same pattern as the Clearpath Husky 3D demo, but
-# using the drone_1 namespace and the topics defined in
-# simulation/iris_kdrone/model.sdf.
+# Bridge Gazebo (GZ) sensor topics into ROS 2 for PX4 SITL.
+#
+# Intended pipeline:
+#   make px4_sitl gz_x500_depth_warehouse
+#
+# This bridges into the ROS namespace `/drone_1` using topic names expected by:
+#   px4_ros2_rviz/rtabmap_husky/husky_slam3d_assemble.launch.py
+#
+# Gazebo topics verified for x500_depth_0 in the `warehouse` world:
+#   - RGB image:       /world/warehouse/model/x500_depth_0/link/camera_link/sensor/IMX214/image (gz.msgs.Image)
+#   - RGB camera_info: /world/warehouse/model/x500_depth_0/link/camera_link/sensor/IMX214/camera_info (gz.msgs.CameraInfo)
+#   - Depth image:     /depth_camera (gz.msgs.Image)
+#   - Depth points:    /depth_camera/points (gz.msgs.PointCloudPacked)
+#   - IMU:             /world/warehouse/model/x500_depth_0/link/base_link/sensor/imu_sensor/imu (gz.msgs.IMU)
 
-# NOTE: GZ topics are produced by the rgbd_camera and gpu_lidar sensors:
-#   - Lidar:  /drone_1/sensors/lidar_0/scan/points (gz.msgs.PointCloudPacked)
-#   - Camera: /drone_1/sensors/camera_front/image  (gz.msgs.Image)
-#             /drone_1/sensors/camera_front/camera_info (gz.msgs.CameraInfo)
-#   - IMU:    /drone_1/sensors/imu                 (gz.msgs.IMU)
-
-- ros_topic_name: "/drone_1/sensors/lidar3d_0/points"
-  gz_topic_name: "/drone_1/sensors/lidar_0/scan/points"
-  ros_type_name: "sensor_msgs/msg/PointCloud2"
-  gz_type_name: "gz.msgs.PointCloudPacked"
-  direction: GZ_TO_ROS
-
-- ros_topic_name: "/drone_1/camera_front/image_raw"
-  gz_topic_name: "/drone_1/sensors/camera_front/image"
+- ros_topic_name: "/drone_1/sensors/camera_0/color/image"
+  gz_topic_name: "/world/warehouse/model/x500_depth_0/link/camera_link/sensor/IMX214/image"
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "gz.msgs.Image"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "/drone_1/camera_front/camera_info"
-  gz_topic_name: "/drone_1/sensors/camera_front/camera_info"
+- ros_topic_name: "/drone_1/sensors/camera_0/color/camera_info"
+  gz_topic_name: "/world/warehouse/model/x500_depth_0/link/camera_link/sensor/IMX214/camera_info"
   ros_type_name: "sensor_msgs/msg/CameraInfo"
   gz_type_name: "gz.msgs.CameraInfo"
   direction: GZ_TO_ROS
 
+- ros_topic_name: "/drone_1/sensors/camera_0/depth/image"
+  gz_topic_name: "/depth_camera"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+# Feed RTAB-Map's scan_cloud input from the depth camera point cloud.
+- ros_topic_name: "/drone_1/sensors/lidar3d_0/points"
+  gz_topic_name: "/depth_camera/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "gz.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
+
 - ros_topic_name: "/drone_1/imu"
-  gz_topic_name: "/drone_1/sensors/imu"
+  gz_topic_name: "/world/warehouse/model/x500_depth_0/link/base_link/sensor/imu_sensor/imu"
   ros_type_name: "sensor_msgs/msg/Imu"
   gz_type_name: "gz.msgs.IMU"
   direction: GZ_TO_ROS
-
-
-
